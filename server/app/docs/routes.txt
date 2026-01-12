@@ -1,0 +1,335 @@
+# 1. User  
+### POST /api/user/register  
+Request  
+````json
+{
+  "username": "johndoe",
+  "email": "john@example.com",
+  "password": "P@ssw0rd"
+}
+````
+Response  
+````json
+{
+  "message": "User registered successfully.",
+  "data": {
+    "user_id": 1,
+    "username": "johndoe",
+    "email": "john@example.com"
+  }
+}
+````  
+
+### POST /api/user/login  
+Request  
+````json
+{
+  "email": "john@example.com",
+  "password": "P@ssw0rd"
+}
+````
+Response  
+````json
+{
+  "message": "Login successful!",
+  "user_id": 1,
+  "email": "john@example.com"
+}
+````  
+
+### GET /api/user/{id}  
+Response  
+````json
+{
+  "user_id": 1,
+  "username": "johndoe",
+  "email": "john@example.com",
+  "password": "$2a$10$..."    // hashed
+}
+````  
+
+### PUT /api/user/{id}  
+Request  
+````json
+{
+  "username": "johnny",
+  "email": "johnny@example.com"
+}
+````
+Response  
+````json
+{
+  "message": "User profile updated successfully.",
+  "data": {
+    "user_id": 1,
+    "username": "johnny",
+    "email": "johnny@example.com"
+  }
+}
+````  
+
+### PUT /api/user/{id}/password  
+Request  
+````json
+{
+  "password": "N3wP@ss!"
+}
+````
+Response  
+````json
+{
+  "message": "Password updated successfully.",
+  "data": {
+    "user_id": 1,
+    "password": "$2a$10$..."    // new hashed
+  }
+}
+````  
+
+### DELETE /api/user/{id}  
+Response  
+````json
+{
+  "message": "User deleted successfully.",
+  "data": {
+    "message": "User deleted successfully"
+  }
+}
+````  
+
+# 2. Author  
+### GET /api/author  
+Response  
+````json
+[
+  { "author_id": 1, "name": "J.K. Rowling" },
+  { "author_id": 2, "name": "George R.R. Martin" }
+]
+````  
+
+### GET /api/author/{id}  
+Response  
+````json
+{ "author_id": 1, "name": "J.K. Rowling" }
+````  
+
+### POST /api/author  
+Request  
+````json
+{ "name": "J.R.R. Tolkien" }
+````
+Response  
+````json
+{ "author_id": 3, "name": "J.R.R. Tolkien" }
+````  
+
+### PUT /api/author/{id}  
+Request  
+````json
+{ "name": "Joanne Rowling" }
+````
+Response  
+````json
+{ "author_id": 1, "name": "Joanne Rowling" }
+````  
+
+### DELETE /api/author/{id}  
+Response  
+````json
+{ "message": "Author was deleted successfully!" }
+````  
+
+# 3. Book  
+### GET /api/book  
+Response  
+````json
+[
+  { "book_id": 1, "title": "1984", "genre": "Dystopian", "publication_year": 1949, "author_id": 3 },
+  { "book_id": 2, "title": "The Hobbit", "genre": "Fantasy", "publication_year": 1937, "author_id": 3 }
+]
+````  
+
+### GET /api/book/{id}  
+Response  
+````json
+{ "book_id": 1, "title": "1984", "genre": "Dystopian", "publication_year": 1949, "author_id": 3 }
+````  
+
+### POST /api/book  
+Request  
+````json
+{
+  "title": "Brave New World",
+  "genre": "Science Fiction",
+  "publication_year": 1932,
+  "author_id": 4
+}
+````
+Response  
+````json
+{ "book_id": 3, "title": "Brave New World", "genre": "Science Fiction", "publication_year": 1932, "author_id": 4 }
+````  
+
+### PUT /api/book/{id}  
+Request  
+````json
+{
+  "title": "1984 (Updated)",
+  "genre": "Political Fiction",
+  "publication_year": 1949,
+  "author_id": 3
+}
+````
+Response  
+````json
+{ "book_id": 1, "title": "1984 (Updated)", "genre": "Political Fiction", "publication_year": 1949, "author_id": 3 }
+````  
+
+### DELETE /api/book/{id}  
+Response  
+````json
+{ "message": "Book was deleted successfully!" }
+````  
+
+# 4. Book Club  
+### GET /api/bookclub  
+Response  
+````json
+[
+  { "club_id": 1, "club_name": "Sci-Fi Fans", "created_by": 1 },
+  { "club_id": 2, "club_name": "Mystery Lovers", "created_by": 2 }
+]
+````  
+
+### GET /api/bookclub/{id}  
+Response  
+````json
+{ "club_id": 1, "club_name": "Sci-Fi Fans", "created_by": 1 }
+````  
+
+### POST /api/bookclub  
+Request  
+````json
+{ "club_name": "Historical Reads", "created_by": 3 }
+````
+Response  
+````json
+{ "club_id": 3, "club_name": "Historical Reads", "created_by": 3 }
+````  
+
+### PUT /api/bookclub/{id}  
+Request  
+````json
+{ "club_name": "Sci-Fi Enthusiasts", "created_by": 1 }
+````
+Response  
+````json
+{ "club_id": 1, "club_name": "Sci-Fi Enthusiasts", "created_by": 1 }
+````  
+
+### DELETE /api/bookclub/{id}  
+Response  
+````json
+{ "message": "Book Club was deleted successfully!" }
+````  
+
+# 5. Membership  
+### GET /api/membership  
+Response  
+````json
+[
+  { "membership_id": 1, "user_id": 1, "club_id": 1 },
+  { "membership_id": 2, "user_id": 2, "club_id": 1 }
+]
+````  
+
+### GET /api/membership/{id}  
+Response  
+````json
+{ "membership_id": 1, "user_id": 1, "club_id": 1 }
+````  
+
+### POST /api/membership  
+Request  
+````json
+{ "user_id": 3, "club_id": 2 }
+````
+Response  
+````json
+{ "membership_id": 3, "user_id": 3, "club_id": 2 }
+````  
+
+### DELETE /api/membership/{id}  
+Response  
+````json
+{ "message": "User was removed from the book club successfully!" }
+````  
+
+# 6. Purchase  
+### GET /api/purchase  
+Response  
+````json
+[
+  { "purchase_id": 1, "user_id": 1, "book_id": 2 },
+  { "purchase_id": 2, "user_id": 2, "book_id": 1 }
+]
+````  
+
+### GET /api/purchase/{id}  
+Response  
+````json
+{ "purchase_id": 1, "user_id": 1, "book_id": 2 }
+````  
+
+### POST /api/purchase  
+Request  
+````json
+{ "user_id": 3, "book_id": 3 }
+````
+Response  
+````json
+{ "purchase_id": 3, "user_id": 3, "book_id": 3 }
+````  
+
+# 7. Reading Progress  
+### GET /api/progress  
+Response  
+````json
+[
+  { "progress_id": 1, "user_id": 1, "book_id": 2, "page_number": 10, "status": "In Progress" },
+  { "progress_id": 2, "user_id": 2, "book_id": 1, "page_number": 200, "status": "Completed" }
+]
+````  
+
+### GET /api/progress/{id}  
+Response  
+````json
+{ "progress_id": 1, "user_id": 1, "book_id": 2, "page_number": 10, "status": "In Progress" }
+````  
+
+### POST /api/progress  
+Request  
+````json
+{ "user_id": 3, "book_id": 3, "page_number": 1, "status": "In Progress" }
+````
+Response  
+````json
+{ "progress_id": 3, "user_id": 3, "book_id": 3, "page_number": 1, "status": "In Progress" }
+````  
+
+### PUT /api/progress/{id}  
+Request  
+````json
+{ "user_id": 3, "book_id": 3, "page_number": 25, "status": "In Progress" }
+````
+Response  
+````json
+{ "progress_id": 3, "user_id": 3, "book_id": 3, "page_number": 25, "status": "In Progress" }
+````  
+
+### DELETE /api/progress/{id}  
+Response  
+````json
+{ "message": "Reading progress was deleted successfully!" }
+````  
+

@@ -1,0 +1,70 @@
+-- User Table
+CREATE TABLE User (
+    user_id INT PRIMARY KEY AUTO_INCREMENT,
+    username VARCHAR(100),
+    email VARCHAR(100),
+    password VARCHAR(100)
+);
+
+-- Author Table
+CREATE TABLE Author (
+    author_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100)
+);
+
+-- Book Table
+CREATE TABLE Book (
+    book_id INT PRIMARY KEY AUTO_INCREMENT,
+    title VARCHAR(200),
+    genre VARCHAR(100),
+    publication_year INT,
+    author_id INT,
+    FOREIGN KEY (author_id) REFERENCES Author(author_id)
+);
+
+-- Book Club Table
+CREATE TABLE BookClub (
+    club_id INT PRIMARY KEY AUTO_INCREMENT,
+    club_name VARCHAR(100),
+    created_by INT,
+    FOREIGN KEY (created_by) REFERENCES User(user_id)
+);
+
+-- Club Membership Table
+CREATE TABLE ClubMembership (
+    membership_id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT,
+    club_id INT,
+    FOREIGN KEY (user_id) REFERENCES User(user_id),
+    FOREIGN KEY (club_id) REFERENCES BookClub(club_id)
+);
+
+-- Discussion Table
+CREATE TABLE Discussion (
+    discussion_id INT PRIMARY KEY AUTO_INCREMENT,
+    club_id INT,
+    user_id INT,
+    content TEXT,
+    FOREIGN KEY (club_id) REFERENCES BookClub(club_id),
+    FOREIGN KEY (user_id) REFERENCES User(user_id)
+);
+
+-- Book Purchase Table
+CREATE TABLE BookPurchase (
+    purchase_id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT,
+    book_id INT,
+    FOREIGN KEY (user_id) REFERENCES User(user_id),
+    FOREIGN KEY (book_id) REFERENCES Book(book_id)
+);
+
+-- Reading Progress Table
+CREATE TABLE ReadingProgress (
+    progress_id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT,
+    book_id INT,
+    page_number INT,
+    status VARCHAR(20),
+    FOREIGN KEY (user_id) REFERENCES User(user_id),
+    FOREIGN KEY (book_id) REFERENCES Book(book_id)
+);
